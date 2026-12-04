@@ -91,6 +91,53 @@ CVE-2026-102010
 # Integer overflow in libstdc++ aligned operator new (gcc-14). Only reachable from C++ extension modules using over-aligned new with attacker-controlled sizes and the system libstdc++ - not used by CPython. Unfixed in Debian trixie and sid - waiting for fix to be released in Debian stable.
 CVE-2026-95619
 
+# libsqlite3-0: stack exhaustion (CTE/COLLATE/VALUES), WAL uninitialised-memory read, FTS3/FTS5 use-after-free and heap overflows, R-Tree use-after-free, session changeset overflow. Debian trixie no-dsa (minor); fixed in sid 3.54.1. Only reachable when an app runs untrusted SQL or opens an untrusted database file via Python's sqlite3 module - base image does neither. Session extension is not exposed by Python's sqlite3.
+CVE-2026-119371
+CVE-2026-119372
+CVE-2026-119373
+CVE-2026-119374
+CVE-2026-119375
+CVE-2026-119376
+CVE-2026-119378
+CVE-2026-119379
+CVE-2026-119591
+
+# openssl: EVP_EncodeBlock output size overflow - needs ~INT_MAX input length, no attacker path identified upstream. Debian trixie postponed.
+CVE-2026-121481
+
+# openssl: DTLS handshake reassembly memory exhaustion - Python's ssl module does not support DTLS. Debian trixie postponed.
+CVE-2026-95690
+
+# libc: wide scanf %s/%[ off-by-one, iconv over-reads (CP949, ISO-2022-CN-EXT, UCS-4 to IBM1390/1399), gettext LANGUAGE path traversal. Python codecs do not use glibc iconv, stdlib does not call wscanf, LANGUAGE needs attacker control of the environment. Debian trixie no-dsa (minor).
+CVE-2026-115819
+CVE-2026-121757
+CVE-2026-121758
+CVE-2026-124024
+CVE-2026-84243
+
+# libstdc++ (gcc-14): parallel-mode search OOB, vector<bool> size wrap, wide-stream bitset stack allocation, filebuf write-failure overflow. Only reachable from C++ extensions using these APIs with the system libstdc++ - not used by CPython. Debian trixie no-dsa (minor); fixed in sid 14.4.0-6.
+CVE-2026-114690
+CVE-2026-114691
+CVE-2026-115455
+CVE-2026-125709
+
+# dpkg: directory traversal unpacking untrusted 3.0 (quilt) source packages with dpkg-source - not done at runtime. Debian trixie no-dsa (minor); fixed in sid 1.23.12.
+CVE-2026-91094
+
+# openssl: false positive - fixed in the installed 3.5.10-1~deb13u1 (DSA-6682-1) per the Debian security tracker. Grype's Debian feed still marks these wont-fix; remove once the Grype DB catches up.
+CVE-2026-107493
+CVE-2026-107494
+CVE-2026-107496
+CVE-2026-121482
+CVE-2026-124709
+CVE-2026-35190
+CVE-2026-84785
+CVE-2026-84786
+CVE-2026-88822
+CVE-2026-88823
+CVE-2026-95691
+CVE-2026-95692
+
 # ==========================
 # Python Issues
 # ==========================
@@ -108,6 +155,24 @@ CVE-2026-6019
 
 # Affected 3.12, 3.13, 3.14 - fixed in 3.15.0; backports merged to 3.13 and 3.14 (PR #158429, #158430) but not yet released, 3.12 backports reverted. Only exploitable locally when the temp tree is attacker-writable during cleanup.
 CVE-2026-12345
+
+# Affected 3.12-3.15 - fixed in 3.16 only. Windows-only tarfile drive-relative path issue; not applicable to Linux images.
+CVE-2026-107784
+
+# Affected 3.12-3.15 - fixed in 3.16 only. tarfile/zipfile command-line interface can execute an extracted script on error - only when using `python -m tarfile/zipfile` on untrusted archives.
+CVE-2026-115791
+
+# Affected 3.12-3.15 - fixed in 3.16 only. imaplib STARTTLS plaintext response injection - only when an app uses IMAP4.starttls() against an untrusted network path.
+CVE-2026-115559
+
+# Affected 3.12-3.15 - fixed in 3.16 only. socket.getaddrinfo() accepts null bytes in host/port - only when apps pass untrusted host strings unvalidated.
+CVE-2026-116566
+
+# Affected 3.12-3.15 - fixed in 3.16.0a2 only. http.cookiejar deletes cookies for other domains on expired Set-Cookie - only when a shared CookieJar talks to untrusted servers.
+CVE-2026-124249
+
+# Affected 3.14.10 only - hashlib FIPS enforcement regression, only affects OpenSSL in FIPS mode, which is not enabled in this image. Fixed in 3.14.11 (not yet released); remove on bump to 3.14.11.
+CVE-2026-119170
 
 # ==========================
 # pip vendored dependency issues
