@@ -1,7 +1,7 @@
 # Set default values for build arguments
-ARG DEFRA_VERSION=2.10.1
-ARG BASE_VERSION=3.15.2-slim-trixie
-ARG PYTHON_VERSION=3.15.2
+ARG DEFRA_VERSION=2.11.0
+ARG BASE_VERSION=3.15.3-slim-trixie
+ARG PYTHON_VERSION=3.15.3
 
 # Builder stage to support backporting packages from Debian testing
 # See [IMAGE_SCANNING.md](IMAGE_SCANNING.md) for details on the backporting process and considerations.
